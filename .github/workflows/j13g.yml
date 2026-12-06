@@ -76,4 +76,4 @@ jobs:
       uses: actions/upload-artifact@v5
       with:
         name: lineage
-        path: /home/runner/lineage/out/target/product/j13g/*.zip
+        path: /home/runner/lineage/out/target/product/j13g/recovery.img

@@ -69,11 +69,11 @@ jobs:
         export KBUILD_BUILD_HOST=unlegacy-devices
         python -V
         lunch lineage_j13g-eng
-        make -j$(nproc --all) recoveryimage
+        make -j$(nproc --all) otapackage
         export PATH=$OLDPATH
         export JAVA_HOME=$OLDJAVAHOME
     - name: Uploading LineageOS builds
       uses: actions/upload-artifact@v5
       with:
         name: lineage
-        path: /home/runner/lineage/out/target/product/j13g/recovery.img
+        path: /home/runner/lineage/out/target/product/j13g/*.zip

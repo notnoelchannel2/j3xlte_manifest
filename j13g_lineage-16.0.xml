@@ -17,7 +17,7 @@
 -->
 <manifest>
 	<project path="device/samsung/j13g" name="lineage-j13g/android_device_samsung_j13g" remote="github" revision="lineage-16.0"/>
-	<project path="kernel/samsung/j13g" name="lineage-j13g/android_kernel_samsung_j13g" remote="github" revision="lineage-16.0"/>
+	<project path="kernel/samsung/j13g" name="lineage-j13g/android_kernel_samsung_j13g" remote="github" revision="lineage-16.0-3.10.108"/>
 	<project path="vendor/samsung/j13g" name="lineage-j13g/android_vendor_samsung_j13g" remote="github" revision="lineage-16.0"/>
 	<project path="external/stlport" name="LineageOS/android_external_stlport" remote="github" revision="lineage-15.1"/>
 	<project path="device/samsung/scx35-common" name="lineage-j13g/android_device_samsung_scx35-common" remote="github" revision="lineage-16.0"/>

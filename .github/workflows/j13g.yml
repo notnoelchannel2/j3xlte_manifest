@@ -47,7 +47,6 @@ jobs:
         curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ~/.bin/repo
         python3 ~/.bin/repo init --depth=1 -u https://github.com/LineageOS/android.git -b lineage-16.0
         curl --create-dirs -L -o .repo/local_manifests/j13g_lineage-16.0.xml -O -L https://raw.githubusercontent.com/notnoelchannel2/j3xlte_manifest/refs/heads/main/j13g_lineage-16.0.xml
-        sudo git clone --depth 1 --branch android-8.1.0_r80 --single-branch https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9 /opt/toolchains/arm-linux-androideabi-4.9/
         git lfs install
         python3 ~/.bin/repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j$(nproc --all)
     - name: Building LineageOS
@@ -64,11 +63,10 @@ jobs:
         export ALLOW_MISSING_DEPENDENCIES=true
         export LC_ALL=C
         export ARCH=arm
-        export CROSS_COMPILE=/opt/toolchains/arm-linux-androideabi-4.9/bin/arm-linux-androideabi-
         export KBUILD_BUILD_USER=notnoelchannel
         export KBUILD_BUILD_HOST=unlegacy-devices
         python -V
-        lunch lineage_j13g-eng
+        lunch lineage_j13g-userdebug
         make -j$(nproc --all) otapackage
         export PATH=$OLDPATH
         export JAVA_HOME=$OLDJAVAHOME

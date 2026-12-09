@@ -24,5 +24,5 @@
 	<project path="hardware/sprd" name="gtel3g/android_hardware_sprd" remote="github" revision="lineage-16.0"/>
 	<project path="packages/resources/devicesettings" name="LineageOS/android_packages_resources_devicesettings" remote="github" reivision="lineage-16.0" />
 	<!-- GCC 4.7 for the 3.10 kernel (TARGET_KERNEL_CROSS_COMPILE_PREFIX := arm-eabi-) -->
-  	<project name="android_prebuilts_gcc_linux-x86_arm_arm-eabi-4.7" path="prebuilts/gcc/linux-x86/arm/arm-eabi-4.7" remote="omni" revision="android-5.1" clone-depth="1" />
+  	<project path="prebuilts/gcc/linux-x86/arm/arm-eabi-4.7" name="omnirom/android_prebuilts_gcc_linux-x86_arm_arm-eabi-4.7"  remote="github" revision="android-5.1" clone-depth="1" />
 </manifest>

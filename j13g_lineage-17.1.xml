@@ -6,7 +6,6 @@
 	<project path="external/stlport" name="LineageOS/android_external_stlport" remote="github" revision="lineage-15.1"/>
 	<project path="device/samsung/scx35-common" name="lineage-j13g/android_device_samsung_scx35-common" remote="github" revision="lineage-17.1"/>
 	<project path="hardware/sprd" name="lineage-j13g/android_hardware_sprd" remote="github" revision="lineage-17.1"/>
-	<project path="packages/resources/devicesettings" name="LineageOS/android_packages_resources_devicesettings" remote="github" reivision="lineage-17.1" />
 	<!-- GCC 4.7 for the 3.10 kernel (TARGET_KERNEL_CROSS_COMPILE_PREFIX := arm-eabi-) -->
   	<project path="prebuilts/gcc/linux-x86/arm/arm-eabi-4.7" name="omnirom/android_prebuilts_gcc_linux-x86_arm_arm-eabi-4.7"  remote="github" revision="android-5.1" clone-depth="1" />
 </manifest>

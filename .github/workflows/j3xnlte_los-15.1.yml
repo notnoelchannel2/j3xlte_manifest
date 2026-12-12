@@ -2,86 +2,114 @@ name: LineageOS 15.1 CI (SM-J320FN)
 
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   build:
-    name: LineageOS Build CI
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        os: [ubuntu-latest]
+    name: Build j3xnlte from gtel3g
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+    env:
+      TREE: device/samsung/j3xnlte
+      MANIFEST_URL: https://raw.githubusercontent.com/lineage-j3xnlte/android_device_samsung_j3xnlte/lineage-15.1-gtel3g/j3xnlte.xml
 
     steps:
-    - name: Check Out
-      uses: actions/checkout@v7
-    - name: Cleanup
-      uses: rokibhasansagar/slimhub_actions@main
-    - name: Installing JDK 7 + Build Dependencies
-      run: |
-        sudo dpkg --add-architecture i386
-        sudo apt-get update
-        sudo apt-get install -y software-properties-common
-        sudo add-apt-repository ppa:deadsnakes/ppa
-        sudo add-apt-repository universe
-        sudo apt-get update
-        sudo apt-get install -y bc bison build-essential ccache curl flex axel g++-multilib gcc-multilib git git-lfs gnupg gperf imagemagick protobuf-compiler python3-protobuf lib32readline-dev lib32z1-dev libdw-dev libelf-dev lz4 libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools xsltproc zip zlib1g-dev
-        wget https://archive.ubuntu.com/ubuntu/pool/universe/n/ncurses/libtinfo5_6.3-2_amd64.deb && sudo dpkg -i libtinfo5_6.3-2_amd64.deb && rm -f libtinfo5_6.3-2_amd64.deb
-        wget https://archive.ubuntu.com/ubuntu/pool/universe/n/ncurses/libncurses5_6.3-2_amd64.deb && sudo dpkg -i libncurses5_6.3-2_amd64.deb && rm -f libncurses5_6.3-2_amd64.deb
-        cd /usr/local/src
-        sudo wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tgz
-        sudo tar xvf Python-2.7.18.tgz
-        cd Python-2.7.18
-        sudo ./configure --enable-optimizations
-        sudo make altinstall
-        sudo ln -sf /usr/local/bin/python2.7 /usr/bin/python2
-        sudo ln -sf /usr/local/bin/python2.7 /usr/bin/python
-    - name: Install OpenJDK
-      uses: actions/setup-java@v3
-      with:
-        distribution: 'zulu'
-        java-version: '8'
-    - name: Syncing LineageOS sources
-      run: |
-        mkdir ~/TWRP
-        cd ~/TWRP
-        mkdir ~/.bin
-        curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ~/.bin/repo
-        python3 ~/.bin/repo init --depth=1 -u https://github.com/LineageOS/android.git -b lineage-15.1
-        curl --create-dirs -L -o .repo/local_manifests/j3xnlte_lineage-15.1.xml -O -L https://raw.githubusercontent.com/notnoelchannel2/j3xlte_manifest/refs/heads/main/j3xnlte_lineage-15.1.xml
-        sudo git clone --depth 1 --branch android-8.1.0_r18 --single-branch https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8 /opt/toolchains/arm-eabi-4.8/
-        git lfs install
-        python3 ~/.bin/repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j$(nproc --all)
-    - name: Cleaning up even more
-      run: |
-        sudo du -sh /var/cache/apt/archives
-        sudo apt-get autoclean
-        sudo journalctl --rotate
-        sudo journalctl --vacuum-size=100M
-    - name: Building LineageOS
-      run: |
-        OLDPATH=$PATH
-        OLDJAVAHOME=$JAVA_HOME
-        export PATH="$HOME/.jdk_7/java-se-7u75-ri/bin:$PATH"
-        export JAVA_HOME="$HOME/.jdk_7/java-se-7u75-ri"
-        git config --global user.email "you@example.com"
-        git config --global user.name "Your Name"
-        cd ~/TWRP
-        sed -i 's/--no-proxy/--noproxy/g' prebuilts/sdk/tools/jack-admin
-        sed -i 's/--no-proxy/--noproxy/g' prebuilts/sdk/tools/jack
-        rm -rf external/chromium-webview/
-        git clone https://github.com/LineageOS/android_external_chromium-webview external/chromium-webview/
-        cd ~/TWRP/device/samsung/sharkls-common/patches
-        bash apply_sprd-diff.sh
-        cd ~/TWRP
-        rm -rf ~/TWRP/.repo
-        source build/envsetup.sh
-        export ALLOW_MISSING_DEPENDENCIES=true
-        export LC_ALL=C
-        lunch lineage_j3xlte-userdebug
-        make -j$(nproc --all) otapackage
-        export PATH=$OLDPATH
-        export JAVA_HOME=$OLDJAVAHOME
-    - name: Uploading LineageOS builds
-      uses: actions/upload-artifact@v7
-      with:
-        name: lineageos
-        path: /home/runner/TWRP/out/target/product/j3xlte/*.zip
+      - name: Free runner disk space
+        uses: rokibhasansagar/slimhub_actions@c2a6e4317d3de2b623ac7395b05e9d2149e8289b
+        with:
+          retain: vcs
+
+      - name: Install Oreo build dependencies
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison build-essential ccache curl flex g++-multilib gcc-multilib \
+            git git-lfs gnupg gperf imagemagick lib32ncurses-dev lib32readline-dev \
+            lib32z1-dev libdw-dev libelf-dev libncurses5 libsdl1.2-dev libssl-dev \
+            libtinfo5 libxml2 libxml2-utils lz4 lzop pngcrush protobuf-compiler \
+            python2 python3 python3-protobuf rsync schedtool squashfs-tools \
+            unzip xz-utils xsltproc zip zlib1g-dev
+          sudo apt-get clean
+          df -h "$GITHUB_WORKSPACE"
+              git -C "$TREE" log -1 --oneline
+              df -h .
+          
+      - name: Set up Java 8
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: zulu
+          java-version: '8'
+
+      - name: Sync LineageOS 15.1 and the gtel3g-based J3 manifest
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git lfs install
+          mkdir -p lineage "$RUNNER_TEMP/bin"
+          curl -fsSL --retry 4 https://storage.googleapis.com/git-repo-downloads/repo \
+            -o "$RUNNER_TEMP/bin/repo"
+          chmod +x "$RUNNER_TEMP/bin/repo"
+          export PATH="$RUNNER_TEMP/bin:$PATH"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          cd lineage
+          repo init --depth=1 --git-lfs --no-clone-bundle \
+            -u https://github.com/LineageOS/android.git -b lineage-15.1
+          mkdir -p .repo/local_manifests
+          curl -fsSL --retry 4 "$MANIFEST_URL" -o .repo/local_manifests/j3xnlte.xml
+          repo sync -c --no-tags --no-clone-bundle --optimized-fetch --retry-fetches=3 -j4
+          cmp .repo/local_manifests/j3xnlte.xml "$TREE/j3xnlte.xml"
+          git -C "$TREE" log -1 --oneline
+          df -h .
+      - name: Import J3 hardware, apply patches and verify the product
+        working-directory: lineage
+        run: |
+          python3 "$TREE/tools/import-hardware.py"
+          "$TREE/tools/patches.sh" --check
+          "$TREE/tools/patches.sh" --apply
+
+          # The current device branch omits vendor_sprd.diff. Undo only the
+          # composer change from 18921ed, keeping the manifest's HEAD intact.
+          composer=modules/libgpu/composer/Android.mk
+          if [[ $(git -C vendor/sprd hash-object "$composer") != 1c14667063388fb052dde2a63820ab42f9dc6668 ]]; then
+            test "$(git -C vendor/sprd rev-parse HEAD)" = 18921edb5313bc8fa9220f90f96dd53d6889ecec
+            git -C vendor/sprd diff --quiet HEAD -- "$composer"
+            parent=0fb371c47c9ce9634c5f3db2e3822b849e7a3c82
+            git -C vendor/sprd fetch --no-tags --depth=1 j3github "$parent"
+            git -C vendor/sprd restore --source="$parent" --worktree -- "$composer"
+          fi
+
+          # check.py also runs patches.sh --verify and checks the composer hash.
+          python3 -u "$TREE/tools/check.py"
+      - name: Build the SM-J320FN OTA
+        working-directory: lineage
+        run: |
+          # Only the legacy Android build needs "python" to mean Python 2.
+          mkdir -p "$RUNNER_TEMP/oreo-bin"
+          ln -s "$(command -v python2)" "$RUNNER_TEMP/oreo-bin/python"
+          export PATH="$RUNNER_TEMP/oreo-bin:$PATH"
+          export LC_ALL=C
+          for script in prebuilts/sdk/tools/jack{,-admin}; do
+            if [[ -f "$script" ]]; then
+              sed -i 's/--no-proxy/--noproxy/g' "$script"
+            fi
+          done
+          # Keep the manifest's WebView, ARM GCC 4.8 and .repo metadata.
+          test -x prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi-gcc
+          source build/envsetup.sh || exit 1
+          lunch lineage_j3xnlte-userdebug || exit 1
+          test "$TARGET_PRODUCT" = lineage_j3xnlte
+          make -j"$(nproc)" otapackage
+
+      - name: Upload the J3 OTA
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: lineage-15.1-j3xnlte
+          path: lineage/out/target/product/j3xnlte/*.zip
+          if-no-files-found: error
+          compression-level: 0

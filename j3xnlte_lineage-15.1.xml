@@ -4,9 +4,11 @@
 	<project path="bootable/recovery-twrp" name="omnirom/android_bootable_recovery" revision="android-8.1" />
 	<project path="hardware/samsung" name="LineageOS/android_hardware_samsung" revision="lineage-15.1" />
 	<project path="external/sony/boringssl-compat" name="LineageOS/android_external_sony_boringssl-compat" revision="lineage-15.1" />
-	<project path="device/samsung/j3xlte" name="djeman/android_device_samsung_j3xlte" revision="lineage-15.1" />
-  	<project path="device/samsung/sharkls-common" name="notnoelchannel2/android_device_samsung_sharkls-common" revision="lineage-15.1" />
-	<project path="kernel/samsung/sharkls" name="notnoelchannel2/android_kernel_samsung_sharkls" revision="lineage-15.1" />
-	<project path="vendor/samsung/common" name="notnoelchannel2/android_vendor_samsung_common" revision="lineage-15.1" />
-	<project path="vendor/sprd" name="notnoelchannel2/android_vendor_sprd-2" revision="lineage-15.1" />
+	<project path="device/samsung/j3xnlte" name="lineage-j3xnlte/android_device_samsung_j3xnlte" revision="lineage-15.1-gtel3g" />
+  	<project path="device/samsung/scx35-common" name="lineage-j3xnlte/android_device_samsung_scx35-common" revision="lineage-15.1-gtel3g" />
+	<project path="device/samsung/scx30g-common" name="lineage-j3xnlte/android_device_samsung_scx30g-common" revision="lineage-15.1-gtel3g" />
+	<project path="kernel/samsung/sharkls" name="lineage-j3xnlte/android_kernel_samsung_sharkls" revision="lineage-15.1" />
+	<project path="device/samsung/sprd-common" name="lineage-j3xnlte/android_device_samsung_sprd-common" revision="lineage-15.1-gtel3g" />
+	<project path="vendor/samsung/common" name="lineage-j3xnlte/android_vendor_samsung_common" revision="lineage-15.1-gtel3g" />
+	<project path="vendor/sprd" name="Talustus/android_vendor_sprd" revision="lineage-15.1" />
 </manifest>

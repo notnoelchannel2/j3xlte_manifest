@@ -63,7 +63,7 @@ jobs:
         export KBUILD_BUILD_USER=notnoelchannel
         export KBUILD_BUILD_HOST=unlegacy-devices
         python -V
-        lunch lineage_kyleproxx-eng
+        lunch lineage_kyleproxx-userdebug
         make -j$(nproc --all) otapackage
         export PATH=$OLDPATH
         export JAVA_HOME=$OLDJAVAHOME

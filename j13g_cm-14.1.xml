@@ -10,4 +10,6 @@
     <project path="kernel/samsung/j13g" name="NotNoelChannel/android_kernel_samsung_j13g" remote="github" revision="25110d08429f39ef9eb493a43a73e86e4f572e65" upstream="refs/heads/cm-14.1" />
     <project path="vendor/samsung/j13g" name="unlegacy-devices/android_vendor_samsung_j13g" remote="github" revision="35eb983e41c2de52d1d586c791f27b2cf14931fe" upstream="refs/heads/cm-14.1" />
     <project path="vendor/samsung/scx30g-common" name="remilia15/android_vendor_samsung_scx30g-common" remote="github" revision="dee19ab9fc720522c7a872faa53e233aac0f35ee" upstream="refs/heads/cm-14.1" />
+    <!-- GCC 4.7 for the 3.10 kernel (TARGET_KERNEL_CROSS_COMPILE_PREFIX := arm-eabi-) -->
+  	<project path="prebuilts/gcc/linux-x86/arm/arm-eabi-4.7" name="omnirom/android_prebuilts_gcc_linux-x86_arm_arm-eabi-4.7"  remote="github" revision="android-5.1" clone-depth="1" />
 </manifest>

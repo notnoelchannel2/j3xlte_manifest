@@ -64,11 +64,11 @@ jobs:
         export KBUILD_BUILD_HOST=unlegacy-devices
         python -V
         lunch lineage_kyleproxx-eng
-        make -j$(nproc --all) otapackage
+        make -j$(nproc --all) bootimage
         export PATH=$OLDPATH
         export JAVA_HOME=$OLDJAVAHOME
     - name: Uploading LineageOS builds
       uses: actions/upload-artifact@v5
       with:
         name: lineage
-        path: /home/runner/lineage/out/target/product/kyleproxx/*.zip
+        path: /home/runner/lineage/out/target/product/kyleproxx/boot.img

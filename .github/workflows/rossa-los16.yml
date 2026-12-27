@@ -46,7 +46,7 @@ jobs:
         mkdir ~/.bin
         curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ~/.bin/repo
         python3 ~/.bin/repo init --depth=1 -u https://github.com/LineageOS/android.git -b lineage-16.0
-        curl --create-dirs -L -o .repo/local_manifests/rossa_lineage-16.0.xml -O -L https://github.com/notnoelchannel2/android_device_samsung_rossa/blob/lineage-16.0/rossa.xml
+        curl --create-dirs -fL -o .repo/local_manifests/rossa_lineage-16.0.xml https://raw.githubusercontent.com/notnoelchannel2/android_device_samsung_rossa/lineage-16.0/rossa.xml
         git lfs install
         python3 ~/.bin/repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j$(nproc --all)
     - name: Building LineageOS
